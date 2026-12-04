@@ -36,7 +36,6 @@ export interface Project {
   subcategory: Subcategory;
   description: string;
   images: ProjectImage[];
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
@@ -48,7 +47,6 @@ export const projects: Project[] = [
     subcategory: "Viviendas unifamiliares",
     description:
       "Vivienda unifamiliar vacacional con piscina, doble altura y grandes huecos abiertos al paisaje del Valle de Lecrín.",
-    featured: true,
     images: [
       { file: "vivienda-vacacional-niguelas/01.jpg", source: "322657.jpg", retouched: "322653-322658-profesional.png", kind: "photo", alt: "Piscina y fachada al patio" },
       { file: "vivienda-vacacional-niguelas/02.jpg", source: "322656.jpg", kind: "photo", alt: "Fachada exterior con la sierra al fondo" },
@@ -70,7 +68,6 @@ export const projects: Project[] = [
     subcategory: "Edificios públicos",
     description:
       "Edificio multifuncional concebido para completar las necesidades del barrio de Varadero, en el Puerto de Motril.",
-    featured: true,
     images: [
       { file: "edificio-multifuncional-motril/01.jpg", source: "250992.jpg", kind: "render", alt: "Vista exterior del edificio multifuncional" },
       { file: "edificio-multifuncional-motril/02.jpg", source: "247423.jpg", kind: "render", alt: "Vista de la plaza de acceso" },
@@ -83,7 +80,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Edificios públicos",
     description: "Biblioteca municipal de líneas contemporáneas para el municipio de Otura.",
-    featured: true,
     images: [{ file: "biblioteca-otura/01.jpg", source: "657928.jpg", kind: "render", alt: "Interior de la biblioteca" }],
   },
   {
@@ -93,7 +89,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Edificios públicos",
     description: "Edificio municipal de usos múltiples en el CEIP Arzobispo Moscoso.",
-    featured: true,
     images: [
       { file: "sala-multiusos-viznar/01.jpg", source: "657929.jpg", kind: "render", alt: "Vista exterior de la sala multiusos" },
       { file: "sala-multiusos-viznar/02.jpg", source: "251472.jpg", kind: "render", alt: "Vista nocturna de la sala multiusos" },
@@ -106,7 +101,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Viviendas plurifamiliares",
     description: "Edificio de 15 viviendas con locales comerciales y sótanos de aparcamiento.",
-    featured: true,
     images: [{ file: "edificio-arabial/01.jpg", source: "250938.jpg", kind: "photo", alt: "Fachada del edificio en calle Arabial" }],
   },
   {
@@ -116,7 +110,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Viviendas plurifamiliares",
     description: "Edificio de 19 apartamentos con garajes en la costa granadina.",
-    featured: true,
     images: [{ file: "edificio-la-herradura/01.jpg", source: "247417.jpg", kind: "render", alt: "Vista exterior del edificio de apartamentos" }],
   },
   {
@@ -126,7 +119,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Viviendas unifamiliares",
     description: "Vivienda unifamiliar diseñada para una pareja de artistas.",
-    featured: true,
     images: [{ file: "vivienda-artistas-niguelas/01.jpg", source: "247419.jpg", kind: "render", alt: "Vista nocturna de la vivienda" }],
   },
   {
@@ -136,7 +128,6 @@ export const projects: Project[] = [
     category: "Edificación",
     subcategory: "Viviendas unifamiliares",
     description: "Vivienda en la Alpujarra construida con su arquitectura tradicional de muros de piedra.",
-    featured: true,
     images: [{ file: "vivienda-capileira/01.jpg", source: "247583.jpg", kind: "photo", alt: "Vivienda de piedra en Capileira" }],
   },
   {
@@ -147,7 +138,6 @@ export const projects: Project[] = [
     subcategory: "Urbanismo público",
     description:
       "Plan Parcial que ordena un sector de suelo urbanizable sectorizado residencial, planificando una nueva área de expansión del municipio.",
-    featured: true,
     images: [{ file: "plan-parcial-ar1-maracena/01.jpg", source: "248285.jpg", kind: "aerial", alt: "Vista 3D de la ordenación del sector AR-1" }],
   },
   {

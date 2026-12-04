@@ -1,54 +1,43 @@
-import { MaskLines, Reveal, SectionLabel } from "./ui";
+import { CELL, COLUMNS, Section } from "./sheet";
+import { MaskLines } from "./ui";
 
-const details = [
-  {
-    label: "Estudio",
-    lines: ["Calle Buensuceso 1, 3º A", "18002 Granada"],
-    href: "https://www.google.com/maps/search/?api=1&query=Calle+Buensuceso+1+18002+Granada",
-    cta: "Cómo llegar",
-  },
-  { label: "Teléfono", lines: ["958 52 19 55", "616 47 94 46"], href: "tel:+34958521955", cta: "Llamar" },
-  { label: "Correo", lines: ["andresmata@coagranada.org"], href: "mailto:andresmata@coagranada.org", cta: "Escribir" },
-];
+const MAIL = "andresmata@coagranada.org";
+const link = "w-fit bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_1px] bg-[position:0_100%] hover:bg-[length:100%_1px] hover:text-almagra transition-[background-size,color] duration-500 ease-[var(--ease-arch)]";
 
 export default function Contact() {
   return (
-    <section id="contacto" className="bg-cal pb-28 md:pb-36">
-      <div className="px-5 md:px-10 pt-28 md:pt-44">
-        <SectionLabel index="05">Contacto</SectionLabel>
-        <a href="mailto:andresmata@coagranada.org" className="group block mt-10">
-          <h2 className="font-serif text-[11vw] md:text-[7.4vw] leading-[0.98] tracking-[-0.03em]">
-            <MaskLines
-              lines={[
-                "Hablemos de",
-                <>
-                  <span className="text-almagra">su</span> proyecto
-                  <span className="inline-block ml-[0.15em] transition-transform duration-700 ease-[var(--ease-arch)] group-hover:translate-x-4 group-hover:-translate-y-4">
-                    ↗
-                  </span>
-                </>,
-              ]}
-            />
-          </h2>
-        </a>
-
-        <div className="mt-20 md:mt-28 grid md:grid-cols-3 border-t border-pizarra/20">
-          {details.map((d, i) => (
-            <Reveal key={d.label} delay={i * 0.08} className="border-b md:border-b-0 md:border-r last:border-r-0 border-pizarra/20 py-8 md:pr-8 [&:not(:first-child)]:md:pl-8">
-              <span className="label text-pizarra/50 !text-[10px]">{d.label}</span>
-              <div className="mt-4 text-lg md:text-xl leading-snug">
-                {d.lines.map((l) => (
-                  <p key={l}>{l}</p>
-                ))}
-              </div>
-              <a href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="mt-6 inline-flex items-center gap-2 label !text-[10px] text-almagra hover:gap-4 transition-all">
-                {d.cta} →
-              </a>
-            </Reveal>
-          ))}
+    <Section id="contacto" name="Contacto">
+      <div className={COLUMNS}>
+        <h2 className={`${CELL} lg:col-start-2 lg:col-span-2 pt-10 pb-14 lg:pt-32 lg:pb-32 font-serif font-light tracking-[-0.03em] leading-[1.04] text-[14vw] sm:text-[11vw] lg:text-[6.4vw]`}>
+          <a href={`mailto:${MAIL}`} className="block">
+            <MaskLines lines={["Hablemos de", <>su <span className="text-almagra">proyecto.</span></>]} />
+          </a>
+        </h2>
+      </div>
+      <div className={`${COLUMNS} border-t border-pizarra/20 text-[17px] leading-relaxed [&>div]:pt-4 [&>div]:pb-8 lg:[&>div]:pb-24 [&>div+div]:border-t lg:[&>div+div]:border-t-0 [&>div+div]:border-pizarra/20`}>
+        <div className="px-5 md:px-10">
+          <h3 className="text-[13px] text-pizarra/70 mb-3">Teléfono</h3>
+          <a href="tel:+34958521955" className={`block ${link}`}>958 52 19 55</a>
+          <a href="tel:+34616479446" className={`block ${link}`}>616 47 94 46</a>
+        </div>
+        <div className={CELL}>
+          <h3 className="text-[13px] text-pizarra/70 mb-3">Correo</h3>
+          <a href={`mailto:${MAIL}`} className={`block ${link}`}>{MAIL}</a>
+        </div>
+        <div className={CELL}>
+          <h3 className="text-[13px] text-pizarra/70 mb-3">Estudio</h3>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Calle+Buensuceso+1+18002+Granada"
+            target="_blank"
+            rel="noreferrer"
+            className="group block w-fit hover:text-almagra transition-colors"
+          >
+            Calle Buensuceso 1, 3º A
+            <br />
+            18002 Granada
+          </a>
         </div>
       </div>
-
-    </section>
+    </Section>
   );
 }

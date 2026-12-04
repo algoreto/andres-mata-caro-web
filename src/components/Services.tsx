@@ -1,4 +1,5 @@
-import { MaskLines, Reveal, SectionLabel } from "./ui";
+import { CELL, COLUMNS, H2, Section } from "./sheet";
+import { MaskLines } from "./ui";
 
 // Based on the service catalogue of the studio's previous website
 const services = [
@@ -31,41 +32,21 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="servicios" className="bg-cal-2 px-5 md:px-10 py-28 md:py-44">
-      <div className="grid grid-cols-12 gap-6 items-end">
-        <div className="col-span-12 lg:col-span-7">
-          <SectionLabel index="02">Servicios</SectionLabel>
-          <h2 className="mt-10 font-serif text-[2.6rem] md:text-6xl lg:text-[4.2vw] leading-[1.02] tracking-[-0.025em]">
-            <MaskLines lines={["Del primer croquis", <><span className="text-almagra">a la última</span> piedra.</>]} />
-          </h2>
-        </div>
-        <Reveal className="col-span-12 lg:col-span-4 lg:col-start-9 text-[15px] leading-relaxed text-pizarra/75">
-          Apoyo profesional en todas las fases de su proyecto, desde el asesoramiento previo sobre el terreno hasta la dirección
-          de la obra terminada.
-        </Reveal>
+    <Section id="servicios" name="Servicios">
+      <div className={COLUMNS}>
+        <h2 className={`${H2} ${CELL} lg:col-start-2 pt-10 pb-12 lg:pt-28 lg:pb-24`}>
+          <MaskLines lines={["Del primer croquis", <>a la última <span className="text-almagra">piedra.</span></>]} />
+        </h2>
       </div>
-
-      <ul className="mt-20 border-b border-pizarra/20">
-        {services.map((s, i) => (
-          <li key={s.title} className="group relative border-t border-pizarra/20 overflow-hidden">
-            <span className="absolute inset-0 bg-pizarra origin-bottom scale-y-0 transition-transform duration-700 ease-[var(--ease-arch)] group-hover:scale-y-100" />
-            <Reveal className="relative grid grid-cols-12 gap-x-6 gap-y-3 py-8 md:py-10 transition-colors duration-500 group-hover:text-cal">
-              <span className="col-span-2 md:col-span-1 text-xs pt-3 opacity-60 tabular-nums">0{i + 1}</span>
-              <h3 className="col-span-10 md:col-span-4 font-serif text-4xl md:text-5xl leading-none tracking-[-0.02em] transition-transform duration-700 ease-[var(--ease-arch)] group-hover:translate-x-3">
-                {s.title}
-              </h3>
-              <p className="col-span-12 md:col-span-4 md:col-start-6 text-[15px] leading-relaxed opacity-75">{s.text}</p>
-              <div className="col-span-12 md:col-span-3 flex flex-wrap md:justify-end gap-2 content-start">
-                {s.tags.map((t) => (
-                  <span key={t} className="label !text-[10px] border border-current/25 rounded-full px-3 py-1 opacity-70">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+      <ul>
+        {services.map((s) => (
+          <li key={s.title} className={`${COLUMNS} border-t border-pizarra/20`}>
+            <h3 className="px-5 md:px-10 pt-6 lg:py-6 font-serif font-light text-[27px] leading-tight tracking-[-0.015em]">{s.title}</h3>
+            <p className={`${CELL} pt-3 lg:py-7 text-[16px] leading-relaxed text-pizarra/80`}>{s.text}</p>
+            <p className={`${CELL} pt-3 pb-7 lg:py-7 lg:pr-10 text-[14px] leading-relaxed text-pizarra/65`}>{s.tags.join(", ")}</p>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }

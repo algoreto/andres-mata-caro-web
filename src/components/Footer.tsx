@@ -1,4 +1,3 @@
-import { references } from "../data/references";
 import FooterAnimation from "./FooterAnimation";
 import Logo from "./Logo";
 import { sections } from "./Nav";
@@ -37,22 +36,11 @@ export default function Footer() {
         </a>
         <details className="group justify-self-end text-right">
           <summary className="label !text-[10px] text-pizarra/50 cursor-pointer hover:text-pizarra list-none">
-            Créditos de imagen <span className="inline-block transition-transform group-open:rotate-45">+</span>
+            Sobre las imágenes <span className="inline-block transition-transform group-open:rotate-45">+</span>
           </summary>
-          <ul className="mt-3 space-y-1 text-[12px] text-pizarra/60 max-w-md ml-auto">
-            {references.map((r) => (
-              <li key={r.slug}>
-                <a href={r.source} target="_blank" rel="noreferrer" className="hover:text-pizarra">
-                  {r.name}
-                </a>{" "}
-                — {r.author},{" "}
-                <a href={r.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-pizarra/20 hover:text-pizarra">
-                  {r.license}
-                </a>
-              </li>
-            ))}
-            <li className="pt-1 text-pizarra/45">Wikimedia Commons. Imágenes recortadas; obras de otros autores mostradas como referencia.</li>
-          </ul>
+          <p className="mt-3 text-[12px] leading-relaxed text-pizarra/60 max-w-xs ml-auto">
+            La película de la portada es una pieza artística: no muestra obras del estudio.
+          </p>
         </details>
       </div>
 

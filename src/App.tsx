@@ -6,16 +6,15 @@
 import { MotionConfig } from "motion/react";
 import { useCallback, useState } from "react";
 import Contact from "./components/Contact";
-import FeaturedWork from "./components/FeaturedWork";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import Manifesto, { Marquee } from "./components/Manifesto";
+import Manifesto from "./components/Manifesto";
 import Nav from "./components/Nav";
 import ProjectIndex from "./components/ProjectIndex";
 import ProjectModal from "./components/ProjectModal";
 import Services from "./components/Services";
+import { Sheet } from "./components/sheet";
 import Studio from "./components/Studio";
-import Territory from "./components/Territory";
 import type { Project } from "./data/projects";
 import { useSmoothScroll } from "./lib/smoothScroll";
 
@@ -30,14 +29,13 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <Studio />
-        <Manifesto />
-        <Services />
-        <FeaturedWork onOpen={setSelected} />
-        <ProjectIndex onOpen={setSelected} />
-        <Territory onOpen={setSelected} />
-        <Contact />
+        <Sheet>
+          <Studio />
+          <Manifesto />
+          <Services />
+          <ProjectIndex onOpen={setSelected} />
+          <Contact />
+        </Sheet>
       </main>
       <Footer />
       <ProjectModal project={selected} onClose={close} />

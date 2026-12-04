@@ -8,7 +8,6 @@ export const sections = [
   { id: "estudio", label: "Estudio" },
   { id: "servicios", label: "Servicios" },
   { id: "obra", label: "Obra" },
-  { id: "territorio", label: "Territorio" },
   { id: "contacto", label: "Contacto" },
 ];
 
@@ -106,10 +105,9 @@ export default function Nav() {
                     initial={{ y: "100%" }}
                     animate={{ y: "0%" }}
                     transition={{ duration: 0.8, ease: EASE, delay: 0.25 + i * 0.06 }}
-                    className="flex items-baseline justify-between py-3 font-serif text-[10vw] leading-none tracking-[-0.02em]"
+                    className="flex items-baseline justify-between py-3 font-serif font-light text-[10vw] leading-none tracking-[-0.02em]"
                   >
                     {s.label}
-                    <span className="text-xs opacity-50 tabular-nums">0{i + 1}</span>
                   </motion.a>
                 </div>
               ))}
