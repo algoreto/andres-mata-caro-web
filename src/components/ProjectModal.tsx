@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { projectImageUrl, type Project } from "../data/projects";
 import { lockScroll } from "../lib/smoothScroll";
+import { KIND } from "./ProjectIndex";
 import { EASE } from "./ui";
 
 interface ProjectModalProps {
@@ -11,6 +12,7 @@ interface ProjectModalProps {
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [index, setIndex] = useState(0);
+  const close = useRef<HTMLButtonElement>(null);
   const total = project?.images.length ?? 0;
 
   const go = useCallback((delta: number) => setIndex((i) => (i + delta + total) % total), [total]);
@@ -24,10 +26,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
+    const opener = document.activeElement as HTMLElement | null;
+    close.current?.focus();
     lockScroll(true);
     window.addEventListener("keydown", onKey);
     return () => {
       lockScroll(false);
+      opener?.focus({ preventScroll: true });
       window.removeEventListener("keydown", onKey);
     };
   }, [project, go, onClose]);
@@ -48,25 +53,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           data-lenis-prevent
         >
           <button
+            ref={close}
             onClick={onClose}
-            className="absolute top-5 right-5 md:top-7 md:right-10 z-10 label bg-cal/80 backdrop-blur px-3 py-2 hover:text-almagra transition-colors"
-            aria-label="Cerrar"
+            className="absolute top-0 right-0 z-10 h-16 md:h-[72px] px-5 md:px-10 bg-cal text-[14px] hover:text-almagra transition-colors"
           >
-            Cerrar ✕
+            Cerrar
           </button>
 
-          <div className="relative flex-1 min-h-0 flex flex-col p-4 pt-16 md:p-10 md:pt-20">
+          <div className="relative flex-1 min-h-0 min-w-0 flex flex-col p-5 pt-[72px] md:p-10 md:pt-[84px]">
             <div className="relative flex-1 min-h-0 flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={project.images[index].file}
                   src={projectImageUrl(project.images[index])}
                   alt={project.images[index].alt}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: EASE }}
-                  className="max-w-full max-h-full object-contain graded"
+                  className={`max-w-full max-h-full object-contain ${project.images[index].kind === "plan" ? "" : "graded"}`}
                 />
               </AnimatePresence>
 
@@ -104,21 +109,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
           </div>
 
-          <aside className="lg:w-[400px] shrink-0 border-t lg:border-t-0 lg:border-l border-pizarra/15 p-6 md:p-10 lg:pt-24 overflow-y-auto max-h-[38vh] lg:max-h-none">
-            <span className="label text-almagra !text-[10px] block mb-5">
-              {project.category} · {project.subcategory}
-            </span>
-            <h3 className="font-serif text-4xl lg:text-5xl leading-[0.95] tracking-[-0.01em] mb-4">{project.title}</h3>
-            <p className="label !text-[10px] text-pizarra/55 mb-8">{project.location}</p>
-            <p className="text-[15px] leading-relaxed text-pizarra/80">{project.description}</p>
-            {total > 1 && (
-              <p className="mt-10 pt-4 border-t border-pizarra/15 label !text-[10px] text-pizarra/50 flex justify-between gap-4">
-                <span>{project.images[index].alt}</span>
-                <span className="tabular-nums shrink-0">
-                  {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                </span>
-              </p>
-            )}
+          <aside className="lg:w-[37.5%] lg:max-w-[560px] shrink-0 border-t lg:border-t-0 lg:border-l border-pizarra/20 p-5 md:p-10 lg:px-5 lg:pt-[120px] lg:pb-5 overflow-y-auto max-h-[42vh] lg:max-h-none flex flex-col">
+            <h3 className="font-serif font-light text-[30px] lg:text-[42px] leading-[1.08] tracking-[-0.025em] lg:pr-5">{project.title}</h3>
+            <p className="mt-5 text-[16px] leading-relaxed text-pizarra/80 lg:max-w-[46ch]">{project.description}</p>
+            <dl className="mt-8 lg:mt-auto lg:-mx-5 text-[14px]">
+              {[
+                ["Lugar", project.location],
+                ["Tipo", project.subcategory],
+                [KIND[project.images[index].kind], project.images[index].alt],
+              ].map(([label, value]) => (
+                <div key={label} className="flex gap-6 lg:px-5 lg:pr-10 py-3 border-t border-pizarra/20">
+                  <dt className="w-24 shrink-0 text-pizarra/70">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </aside>
         </motion.div>
       )}
